@@ -1,0 +1,231 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0d1117;
+  color: #e6edf3;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
+.vault-container {
+  max-width: 700px;
+  width: 100%;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  background: #161b22;
+  padding: 2rem;
+  border-radius: 10px;
+  border: 1px solid #30363d;
+}
+
+h1 {
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #58a6ff;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #8b949e;
+  margin-bottom: 1.5rem;
+}
+
+.code-tracker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.digit-slot {
+  width: 38px;
+  height: 46px;
+  background: #0d1117;
+  border: 2px solid #30363d;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #8b949e;
+  transition: all 0.3s ease;
+}
+
+.digit-slot.unlocked {
+  border-color: #3fb950;
+  color: #3fb950;
+  box-shadow: 0 0 10px rgba(63, 185, 80, 0.25);
+}
+
+.separator {
+  color: #484f58;
+  font-weight: bold;
+}
+
+.puzzle-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #21262d;
+  padding-bottom: 0.75rem;
+}
+
+.card-header h2 {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.status {
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background: #30363d;
+  color: #8b949e;
+}
+
+.status.solved {
+  background: rgba(63, 185, 80, 0.2);
+  color: #3fb950;
+}
+
+.clues {
+  margin: 1rem 0 1rem 1.5rem;
+  color: #c9d1d9;
+}
+
+.cipher-box {
+  background: #0d1117;
+  border: 1px dashed #58a6ff;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin: 1rem 0;
+  color: #79c0ff;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+input {
+  padding: 0.6rem;
+  width: 120px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  background: #238636;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #2ea043;
+}
+
+button:disabled {
+  background: #30363d;
+  cursor: not-allowed;
+}
+
+.feedback {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  min-height: 1.2rem;
+}
+
+.error {
+  color: #f85149;
+}
+
+.success {
+  color: #3fb950;
+}
+
+/* Memory Grid */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 80px);
+  gap: 10px;
+  margin: 1rem 0;
+}
+
+.tile {
+  width: 80px;
+  height: 80px;
+  background: #21262d;
+  border: 2px solid #30363d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.tile.active {
+  background: #58a6ff;
+  border-color: #ffffff;
+  transform: scale(0.96);
+}
+
+/* Victory Banner */
+.victory-banner {
+  background: rgba(63, 185, 80, 0.15);
+  border: 2px solid #3fb950;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.victory-banner h2 {
+  color: #3fb950;
+  margin-bottom: 0.5rem;
+}
+
+.final-code {
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-top: 0.75rem;
+  color: #ffffff;
+}
+
+.hidden {
+  display: none;
+}
