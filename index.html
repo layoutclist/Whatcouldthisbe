@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 9-Digit Vault</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="vault-container">
+    <header>
+      <h1>THE 9-DIGIT VAULT</h1>
+      <p class="subtitle">Solve all three security modules to reconstruct the master code.</p>
+      
+      <div class="code-tracker" id="code-tracker">
+        <div class="digit-slot" id="slot-0">?</div>
+        <div class="digit-slot" id="slot-1">?</div>
+        <div class="digit-slot" id="slot-2">?</div>
+        <span class="separator">-</span>
+        <div class="digit-slot" id="slot-3">?</div>
+        <div class="digit-slot" id="slot-4">?</div>
+        <div class="digit-slot" id="slot-5">?</div>
+        <span class="separator">-</span>
+        <div class="digit-slot" id="slot-6">?</div>
+        <div class="digit-slot" id="slot-7">?</div>
+        <div class="digit-slot" id="slot-8">?</div>
+      </div>
+    </header>
+
+    <main>
+      <!-- PUZZLE 1 -->
+      <section class="puzzle-card" id="puzzle-1">
+        <div class="card-header">
+          <h2>Module 01: Logic Sequence</h2>
+          <span class="status" id="status-1">LOCKED</span>
+        </div>
+        <p>Determine the 3-digit number from the clues below:</p>
+        <ul class="clues">
+          <li><strong>First digit:</strong> The only number that is neither prime nor composite (greater than 0).</li>
+          <li><strong>Second digit:</strong> Number of fingers on one human hand.</li>
+          <li><strong>Third digit:</strong> Number of sides on a standard triangle.</li>
+        </ul>
+        <div class="input-group">
+          <input type="text" id="input-1" maxlength="3" placeholder="000">
+          <button onclick="checkPuzzle1()">Submit</button>
+        </div>
+        <p class="feedback" id="feedback-1"></p>
+      </section>
+
+      <!-- PUZZLE 2 -->
+      <section class="puzzle-card" id="puzzle-2">
+        <div class="card-header">
+          <h2>Module 02: Cipher Decryption</h2>
+          <span class="status" id="status-2">LOCKED</span>
+        </div>
+        <p>Shift each letter <strong>backwards by 1</strong> in the alphabet (e.g., B &rarr; A) to reveal the three number words:</p>
+        <div class="cipher-box">OJOF &nbsp;—&nbsp; AFSP &nbsp;—&nbsp; TJY</div>
+        <div class="input-group">
+          <input type="text" id="input-2" maxlength="3" placeholder="000">
+          <button onclick="checkPuzzle2()">Decrypt</button>
+        </div>
+        <p class="feedback" id="feedback-2"></p>
+      </section>
+
+      <!-- PUZZLE 3 -->
+      <section class="puzzle-card" id="puzzle-3">
+        <div class="card-header">
+          <h2>Module 03: Security Pattern</h2>
+          <span class="status" id="status-3">LOCKED</span>
+        </div>
+        <p>Watch the grid flash 4 times, then repeat the exact pattern to bypass the firewall.</p>
+        <div class="memory-grid" id="memory-grid">
+          <div class="tile" data-index="0"></div>
+          <div class="tile" data-index="1"></div>
+          <div class="tile" data-index="2"></div>
+          <div class="tile" data-index="3"></div>
+        </div>
+        <div class="input-group">
+          <button id="start-memory-btn" onclick="startMemoryGame()">Start Pattern</button>
+        </div>
+        <p class="feedback" id="feedback-3"></p>
+      </section>
+    </main>
+
+    <!-- FINAL VICTORY BANNER -->
+    <div class="victory-banner hidden" id="victory-banner">
+      <h2>ACCESS GRANTED</h2>
+      <p>Master Code Reconstructed:</p>
+      <div class="final-code">1, 5, 3, 9, 0, 6, 9, 8, 8</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
