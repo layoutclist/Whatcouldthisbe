@@ -1,86 +1,97 @@
-const state = {
-  p1: false,
-  p2: false,
-  p3: false
-};
+// --- CHALLENGE RULES LOGIC ---
+document.addEventListener('DOMContentLoaded', () => {
+  const rulesList = document.getElementById('rules-list');
+  const ruleInput = document.getElementById('new-rule-input');
+  const addBtn = document.getElementById('add-rule-btn');
 
-// Target code segments: 1, 5, 3 | 9, 0, 6 | 9, 8, 8
-const codeSegments = {
-  1: ['1', '5', '3'],
-  2: ['9', '0', '6'],
-  3: ['9', '8', '8']
-};
+  const rules = [
+    "Must Record From Now On",
+    "No Googling",
+    "No Tutorials",
+    "No LoopHoling",
+    "Can't Access The Editor At All"
+  ];
 
-function unlockDigits(puzzleNumber) {
-  const digits = codeSegments[puzzleNumber];
-  const startIndex = (puzzleNumber - 1) * 3;
+  function renderRules() {
+    rulesList.innerHTML = '';
+    rules.forEach(rule => {
+      const li = document.createElement('li');
+      li.textContent = rule;
+      rulesList.appendChild(li);
+    });
+  }
 
-  digits.forEach((digit, offset) => {
-    const slot = document.getElementById(`slot-${startIndex + offset}`);
-    slot.textContent = digit;
-    slot.classList.add('unlocked');
+  addBtn.addEventListener('click', () => {
+    const newRule = ruleInput.value.trim();
+    if (newRule) {
+      rules.push(newRule);
+      renderRules();
+      ruleInput.value = '';
+    }
   });
 
-  const statusBadge = document.getElementById(`status-${puzzleNumber}`);
+  ruleInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      addBtn.click();
+    }
+  });
+});
+
+// --- MASTER CODE & UNLOCK TRACKER ---
+// Master code: 1, 5, 3, 9, 0, 6, 9, 8, 8
+const masterCode = ['1', '5', '3', '9', '0', '6', '9', '8', '8'];
+const unlockedState = new Array(9).fill(false);
+
+function unlockSingleDigit(index) {
+  if (unlockedState[index]) return;
+
+  const slot = document.getElementById(`slot-${index}`);
+  slot.textContent = masterCode[index];
+  slot.classList.add('unlocked');
+
+  const statusBadge = document.getElementById(`status-${index}`);
   statusBadge.textContent = 'UNLOCKED';
   statusBadge.classList.add('solved');
 
-  state[`p${puzzleNumber}`] = true;
-  checkAllUnlocked();
-}
+  unlockedState[index] = true;
 
-function checkAllUnlocked() {
-  if (state.p1 && state.p2 && state.p3) {
+  if (unlockedState.every(Boolean)) {
     document.getElementById('victory-banner').classList.remove('hidden');
   }
 }
 
-// PUZZLE 1 LOGIC
-function checkPuzzle1() {
-  const input = document.getElementById('input-1').value.trim();
-  const feedback = document.getElementById('feedback-1');
+// MODULES 01 - 07: STANDARD INPUT VALIDATION
+function checkTextPuzzle(index, expectedAnswer) {
+  const inputEl = document.getElementById(`input-${index}`);
+  const feedbackEl = document.getElementById(`feedback-${index}`);
+  const value = inputEl.value.trim();
 
-  if (input === '153') {
-    feedback.textContent = 'Correct! First 3 digits unlocked: 1, 5, 3.';
-    feedback.className = 'feedback success';
-    unlockDigits(1);
+  if (value === expectedAnswer) {
+    feedbackEl.textContent = `Correct! Digit #${index + 1} (${expectedAnswer}) unlocked.`;
+    feedbackEl.className = 'feedback normal-text success';
+    inputEl.disabled = true;
+    unlockSingleDigit(index);
   } else {
-    feedback.textContent = 'Incorrect code. Review the clues and try again.';
-    feedback.className = 'feedback error';
+    feedbackEl.textContent = 'Incorrect digit. Try again.';
+    feedbackEl.className = 'feedback normal-text error';
   }
 }
 
-// PUZZLE 2 LOGIC
-function checkPuzzle2() {
-  const input = document.getElementById('input-2').value.trim();
-  const feedback = document.getElementById('feedback-2');
-
-  if (input === '906') {
-    feedback.textContent = 'Decrypted! Middle 3 digits unlocked: 9, 0, 6.';
-    feedback.className = 'feedback success';
-    unlockDigits(2);
-  } else {
-    feedback.textContent = 'Decryption failed. Shift each letter 1 step back (O->N, J->I...).';
-    feedback.className = 'feedback error';
-  }
-}
-
-// PUZZLE 3 LOGIC (MEMORY SEQUENCE)
+// MODULE 08 (Index 7 -> unlocks 8): MEMORY SEQUENCE
 let sequence = [];
 let playerSequence = [];
 let isPlayingSequence = false;
 
 function startMemoryGame() {
-  if (state.p3 || isPlayingSequence) return;
+  if (unlockedState[7] || isPlayingSequence) return;
 
   sequence = [];
   playerSequence = [];
-  const feedback = document.getElementById('feedback-3');
+  const feedback = document.getElementById('feedback-7');
   feedback.textContent = 'Watch closely...';
-  feedback.className = 'feedback';
+  feedback.className = 'feedback normal-text';
 
-  // Generate 4 random steps
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 3; i++) {
     sequence.push(Math.floor(Math.random() * 4));
   }
 
@@ -105,7 +116,7 @@ function playSequence() {
       clearInterval(interval);
       setTimeout(() => {
         isPlayingSequence = false;
-        document.getElementById('feedback-3').textContent = 'Your turn! Repeat the pattern.';
+        document.getElementById('feedback-7').textContent = 'Your turn! Repeat the pattern.';
       }, 450);
     }
   }, 700);
@@ -113,30 +124,66 @@ function playSequence() {
 
 document.querySelectorAll('.tile').forEach(tile => {
   tile.addEventListener('click', () => {
-    if (isPlayingSequence || sequence.length === 0 || state.p3) return;
+    if (isPlayingSequence || sequence.length === 0 || unlockedState[7]) return;
 
     const index = parseInt(tile.getAttribute('data-index'));
     playerSequence.push(index);
 
-    // Visual flash on click
     tile.classList.add('active');
     setTimeout(() => tile.classList.remove('active'), 200);
 
     const currentStep = playerSequence.length - 1;
-    const feedback = document.getElementById('feedback-3');
+    const feedback = document.getElementById('feedback-7');
 
     if (playerSequence[currentStep] !== sequence[currentStep]) {
-      feedback.textContent = 'Wrong tile! Click "Start Pattern" to try again.';
-      feedback.className = 'feedback error';
+      feedback.textContent = 'Wrong tile! Click "Start Pattern" to retry.';
+      feedback.className = 'feedback normal-text error';
       sequence = [];
       return;
     }
 
     if (playerSequence.length === sequence.length) {
-      feedback.textContent = 'Firewall bypassed! Final 3 digits unlocked: 9, 8, 8.';
-      feedback.className = 'feedback success';
+      feedback.textContent = 'Pattern verified! Digit #8 (8) unlocked.';
+      feedback.className = 'feedback normal-text success';
       document.getElementById('start-memory-btn').disabled = true;
-      unlockDigits(3);
+      unlockSingleDigit(7);
     }
   });
 });
+
+// MODULE 09 (Index 8 -> unlocks 8): PULSE STABILIZER
+let pulseCount = 0;
+
+function addPulse() {
+  if (unlockedState[8]) return;
+
+  pulseCount++;
+  const display = document.getElementById('pulse-display');
+  const feedback = document.getElementById('feedback-8');
+
+  if (pulseCount > 8) {
+    pulseCount = 0;
+    display.textContent = pulseCount;
+    feedback.textContent = 'Overload! Charge exceeded 8 and reset to 0.';
+    feedback.className = 'feedback normal-text error';
+  } else {
+    display.textContent = pulseCount;
+    feedback.textContent = '';
+  }
+}
+
+function verifyPulse() {
+  if (unlockedState[8]) return;
+
+  const feedback = document.getElementById('feedback-8');
+  if (pulseCount === 8) {
+    feedback.textContent = 'Stabilized! Final digit #9 (8) unlocked.';
+    feedback.className = 'feedback normal-text success';
+    document.getElementById('pulse-btn').disabled = true;
+    document.getElementById('verify-pulse-btn').disabled = true;
+    unlockSingleDigit(8);
+  } else {
+    feedback.textContent = `Current charge is ${pulseCount}. Needs to be exactly 8.`;
+    feedback.className = 'feedback normal-text error';
+  }
+}
