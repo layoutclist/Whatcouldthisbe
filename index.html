@@ -3,116 +3,200 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The 9-Digit Vault</title>
+  <title>The 9-Digit Vault — 9 Modules</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="vault-container">
     <header>
       <h1 class="title">THE 9-DIGIT VAULT</h1>
-      <p class="subtitle">Solve all three security modules under strict challenge conditions.</p>
+      <p class="subtitle">Follow all official constraints and solve all nine modules to unlock each digit.</p>
       
       <div class="code-tracker" id="code-tracker">
         <div class="digit-slot" id="slot-0">?</div>
         <div class="digit-slot" id="slot-1">?</div>
         <div class="digit-slot" id="slot-2">?</div>
-        <span class="separator">-</span>
         <div class="digit-slot" id="slot-3">?</div>
         <div class="digit-slot" id="slot-4">?</div>
         <div class="digit-slot" id="slot-5">?</div>
-        <span class="separator">-</span>
         <div class="digit-slot" id="slot-6">?</div>
         <div class="digit-slot" id="slot-7">?</div>
         <div class="digit-slot" id="slot-8">?</div>
       </div>
     </header>
 
-    <!-- RULES SECTION -->
-    <section class="rules-card">
-      <h2 class="title">Official Challenge Rules</h2>
-      <p class="subtitle">Mandatory protocol for run verification</p>
-      <ul class="rules-list normal-text">
-        <li>Must Record From Now On To Prove Legitimacy Of The Puzzle Completions</li>
-        <li>No Googling To Prove Skill</li>
-        <li>No Tutorials For Fairness</li>
-        <li>No LoopHoling (Pretty Straightforward)</li>
-        <li>Can't Access The Editor At All (to keep all the puzzles up to skill)</li>
-      </ul>
-    </section>
-
     <main>
-      <!-- PUZZLE 1 -->
-      <section class="puzzle-card" id="puzzle-1">
+      <!-- CHALLENGE RULES SECTION -->
+      <section class="card rules-card">
         <div class="card-header">
-          <div>
-            <h2 class="title">Module 01: Number Theory Lock</h2>
-            <p class="subtitle">Mathematical deduction required</p>
-          </div>
+          <h2 class="title">Challenge Rules</h2>
+          <span class="badge-strict">STRICT MODE</span>
+        </div>
+        <p class="subtitle">Official Constraints</p>
+        
+        <ul id="rules-list" class="normal-text">
+          <li>Must Record From Now On</li>
+          <li>No Googling</li>
+          <li>No Tutorials</li>
+          <li>No LoopHoling</li>
+          <li>Can't Access The Editor At All</li>
+        </ul>
+
+        <div class="input-group">
+          <input type="text" id="new-rule-input" class="normal-text rule-input" placeholder="Add another rule...">
+          <button id="add-rule-btn" class="normal-text">Add Rule</button>
+        </div>
+      </section>
+
+      <!-- PUZZLE 1 (Digit 1: 1) -->
+      <section class="card puzzle-card">
+        <div class="card-header">
+          <h2 class="title">Module 01: Prime Paradox</h2>
+          <span class="status" id="status-0">LOCKED</span>
+        </div>
+        <p class="subtitle">Digit 1 of 9</p>
+        <p class="normal-text">I am the only positive whole number that is neither prime nor composite. What digit am I?</p>
+        <div class="input-group">
+          <input type="text" id="input-0" maxlength="1" placeholder="?">
+          <button onclick="checkTextPuzzle(0, '1')">Unlock</button>
+        </div>
+        <p class="feedback normal-text" id="feedback-0"></p>
+      </section>
+
+      <!-- PUZZLE 2 (Digit 2: 5) -->
+      <section class="card puzzle-card">
+        <div class="card-header">
+          <h2 class="title">Module 02: Binary Decoder</h2>
           <span class="status" id="status-1">LOCKED</span>
         </div>
-        <p class="normal-text">Determine the 3-digit integer ($XYZ$) from the mathematical properties below:</p>
-        <ul class="clues normal-text">
-          <li><strong>First digit ($X$):</strong> The smallest positive integer that has an odd number of positive divisors.</li>
-          <li><strong>Second digit ($Y$):</strong> The 3rd prime number in standard ascending order.</li>
-          <li><strong>Third digit ($Z$):</strong> Complete the narcissistic equation: $X^3 + Y^3 + Z^3 = 100X + 10Y + Z$.</li>
-        </ul>
+        <p class="subtitle">Digit 2 of 9</p>
+        <p class="normal-text">Convert this 4-bit binary code into a single decimal digit:</p>
+        <div class="cipher-box">0101</div>
         <div class="input-group">
-          <input type="text" id="input-1" class="normal-text" maxlength="3" placeholder="000">
-          <button class="normal-text" onclick="checkPuzzle1()">Submit</button>
+          <input type="text" id="input-1" maxlength="1" placeholder="?">
+          <button onclick="checkTextPuzzle(1, '5')">Unlock</button>
         </div>
         <p class="feedback normal-text" id="feedback-1"></p>
       </section>
 
-      <!-- PUZZLE 2 -->
-      <section class="puzzle-card" id="puzzle-2">
+      <!-- PUZZLE 3 (Digit 3: 3) -->
+      <section class="card puzzle-card">
         <div class="card-header">
-          <div>
-            <h2 class="title">Module 02: Mirror Cipher</h2>
-            <p class="subtitle">Cryptographic inversion protocol</p>
-          </div>
+          <h2 class="title">Module 03: Geometry Count</h2>
           <span class="status" id="status-2">LOCKED</span>
         </div>
-        <p class="normal-text">The English alphabet has been inverted symmetrically ($A \leftrightarrow Z$, $B \leftrightarrow Y$, $C \leftrightarrow X$). Decode the three number words:</p>
-        <div class="cipher-box normal-text">RMRI &nbsp;—&nbsp; AVIL &nbsp;—&nbsp; HRC</div>
+        <p class="subtitle">Digit 3 of 9</p>
+        <p class="normal-text">How many sides are on a standard triangle?</p>
         <div class="input-group">
-          <input type="text" id="input-2" class="normal-text" maxlength="3" placeholder="000">
-          <button class="normal-text" onclick="checkPuzzle2()">Decrypt</button>
+          <input type="text" id="input-2" maxlength="1" placeholder="?">
+          <button onclick="checkTextPuzzle(2, '3')">Unlock</button>
         </div>
         <p class="feedback normal-text" id="feedback-2"></p>
       </section>
 
-      <!-- PUZZLE 3 -->
-      <section class="puzzle-card" id="puzzle-3">
+      <!-- PUZZLE 4 (Digit 4: 9) -->
+      <section class="card puzzle-card">
         <div class="card-header">
-          <div>
-            <h2 class="title">Module 03: Neural Grid Override</h2>
-            <p class="subtitle">High-speed spatial memory test</p>
-          </div>
+          <h2 class="title">Module 04: Shift Cipher</h2>
           <span class="status" id="status-3">LOCKED</span>
         </div>
-        <p class="normal-text">Observe the 3&times;3 security matrix flash a <strong>6-step sequence</strong>, then replicate the exact order without a single error.</p>
+        <p class="subtitle">Digit 4 of 9</p>
+        <p class="normal-text">Shift each letter <strong>backwards by 1</strong> in the alphabet (B &rarr; A) to reveal the number word:</p>
+        <div class="cipher-box">OJOF</div>
+        <div class="input-group">
+          <input type="text" id="input-3" maxlength="1" placeholder="?">
+          <button onclick="checkTextPuzzle(3, '9')">Unlock</button>
+        </div>
+        <p class="feedback normal-text" id="feedback-3"></p>
+      </section>
+
+      <!-- PUZZLE 5 (Digit 5: 0) -->
+      <section class="card puzzle-card">
+        <div class="card-header">
+          <h2 class="title">Module 05: Sequence Logic</h2>
+          <span class="status" id="status-4">LOCKED</span>
+        </div>
+        <p class="subtitle">Digit 5 of 9</p>
+        <p class="normal-text">Find the next digit in the sequence: <strong>8, 6, 4, 2, ?</strong></p>
+        <div class="input-group">
+          <input type="text" id="input-4" maxlength="1" placeholder="?">
+          <button onclick="checkTextPuzzle(4, '0')">Unlock</button>
+        </div>
+        <p class="feedback normal-text" id="feedback-4"></p>
+      </section>
+
+      <!-- PUZZLE 6 (Digit 6: 6) -->
+      <section class="card puzzle-card">
+        <div class="card-header">
+          <h2 class="title">Module 06: Reverse Word</h2>
+          <span class="status" id="status-5">LOCKED</span>
+        </div>
+        <p class="subtitle">Digit 6 of 9</p>
+        <p class="normal-text">Read the encrypted word backwards to find the digit:</p>
+        <div class="cipher-box">XIS</div>
+        <div class="input-group">
+          <input type="text" id="input-5" maxlength="1" placeholder="?">
+          <button onclick="checkTextPuzzle(5, '6')">Unlock</button>
+        </div>
+        <p class="feedback normal-text" id="feedback-5"></p>
+      </section>
+
+      <!-- PUZZLE 7 (Digit 7: 9) -->
+      <section class="card puzzle-card">
+        <div class="card-header">
+          <h2 class="title">Module 07: Classic Riddle</h2>
+          <span class="status" id="status-6">LOCKED</span>
+        </div>
+        <p class="subtitle">Digit 7 of 9</p>
+        <p class="normal-text">According to the old proverb, how many lives does a cat have?</p>
+        <div class="input-group">
+          <input type="text" id="input-6" maxlength="1" placeholder="?">
+          <button onclick="checkTextPuzzle(6, '9')">Unlock</button>
+        </div>
+        <p class="feedback normal-text" id="feedback-6"></p>
+      </section>
+
+      <!-- PUZZLE 8 (Digit 8: 8) -->
+      <section class="card puzzle-card">
+        <div class="card-header">
+          <h2 class="title">Module 08: Security Pattern</h2>
+          <span class="status" id="status-7">LOCKED</span>
+        </div>
+        <p class="subtitle">Digit 8 of 9</p>
+        <p class="normal-text">Watch the grid flash 3 times, then repeat the exact pattern.</p>
         <div class="memory-grid" id="memory-grid">
           <div class="tile" data-index="0"></div>
           <div class="tile" data-index="1"></div>
           <div class="tile" data-index="2"></div>
           <div class="tile" data-index="3"></div>
-          <div class="tile" data-index="4"></div>
-          <div class="tile" data-index="5"></div>
-          <div class="tile" data-index="6"></div>
-          <div class="tile" data-index="7"></div>
-          <div class="tile" data-index="8"></div>
         </div>
         <div class="input-group">
-          <button id="start-memory-btn" class="normal-text" onclick="startMemoryGame()">Initiate Sequence</button>
+          <button id="start-memory-btn" onclick="startMemoryGame()">Start Pattern</button>
         </div>
-        <p class="feedback normal-text" id="feedback-3"></p>
+        <p class="feedback normal-text" id="feedback-7"></p>
+      </section>
+
+      <!-- PUZZLE 9 (Digit 9: 8) -->
+      <section class="card puzzle-card">
+        <div class="card-header">
+          <h2 class="title">Module 09: Pulse Stabilizer</h2>
+          <span class="status" id="status-8">LOCKED</span>
+        </div>
+        <p class="subtitle">Digit 9 of 9</p>
+        <p class="normal-text">Charge the capacitor to <strong>exactly 8</strong> pulses, then click Verify. Going over resets the charge.</p>
+        <div class="cipher-box" id="pulse-display">0</div>
+        <div class="input-group">
+          <button id="pulse-btn" onclick="addPulse()">+1 Pulse</button>
+          <button id="verify-pulse-btn" onclick="verifyPulse()">Verify</button>
+        </div>
+        <p class="feedback normal-text" id="feedback-8"></p>
       </section>
     </main>
 
     <!-- FINAL VICTORY BANNER -->
     <div class="victory-banner hidden" id="victory-banner">
       <h2 class="title">ACCESS GRANTED</h2>
-      <p class="subtitle">All security modules bypassed legitimately</p>
+      <p class="subtitle">All Nine Modules Completed</p>
       <p class="normal-text">Master Code Reconstructed:</p>
       <div class="final-code">1, 5, 3, 9, 0, 6, 9, 8, 8</div>
     </div>
