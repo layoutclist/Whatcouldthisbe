@@ -358,3 +358,62 @@ function verifyPulse() {
     }
   }
 }
+document.getElementById('pulse-display');
+  const feedback = document.getElementById('feedback-8');
+
+  // Rapid spam (< 180ms between clicks) causes a surge of +2 instead of +1
+  const delta = (now - lastPulseTime < 180) ? 2 : 1;
+  lastPulseTime = now;
+  pulseCount += delta;
+
+  if (pulseCount > 8) {
+    pulseCount = 0;
+    if (display) display.textContent = pulseCount;
+    if (feedback) {
+      feedback.textContent = delta === 2
+        ? 'Rapid-click surge overloaded past 8! Reset to 0.'
+        : 'Overload! Charge exceeded 8 and reset to 0.';
+      feedback.className = 'feedback normal-text error';
+    }
+  } else {
+    if (display) display.textContent = pulseCount;
+    if (feedback) {
+      feedback.textContent = delta === 2
+        ? 'Surge (+2)! Watch for decay (-1 / 1.4s) and overload (>8).'
+        : 'Charge rising... watch out for leak and overload (>8).';
+      feedback.className = 'feedback normal-text';
+    }
+  }
+}
+
+function verifyPulse() {
+  if (unlockedState[8]) return;
+
+  const feedback = document.getElementById('feedback-8');
+  if (pulseCount === 8) {
+    if (leakTimer) {
+      clearInterval(leakTimer);
+      leakTimer = null;
+    }
+    const digit = getMasterDigit(8);
+    if (feedback) {
+      feedback.textContent = `Stabilized at exact 8! Final digit #9 (${digit}) unlocked.`;
+      feedback.className = 'feedback normal-text success';
+    }
+    const pulseBtn = document.getElementById('pulse-btn');
+    const verifyBtn = document.getElementById('verify-pulse-btn');
+    if (pulseBtn) pulseBtn.disabled = true;
+    if (verifyBtn) verifyBtn.disabled = true;
+    unlockSingleDigit(8);
+  } else {
+    // Missing the exact target resets charge to 0 to punish blind guessing
+    const missedAt = pulseCount;
+    pulseCount = 0;
+    const display = document.getElementById('pulse-display');
+    if (display) display.textContent = pulseCount;
+    if (feedback) {
+      feedback.textContent = `Failed at ${missedAt} (needed exact 8). Capacitor discharged to 0!`;
+      feedback.className = 'feedback normal-text error';
+    }
+  }
+}
