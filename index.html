@@ -9,8 +9,8 @@
 <body>
   <div class="vault-container">
     <header>
-      <h1>THE 9-DIGIT VAULT</h1>
-      <p class="subtitle">Solve all three security modules to reconstruct the master code.</p>
+      <h1 class="title">THE 9-DIGIT VAULT</h1>
+      <p class="subtitle">Solve all three security modules under strict challenge conditions.</p>
       
       <div class="code-tracker" id="code-tracker">
         <div class="digit-slot" id="slot-0">?</div>
@@ -27,65 +27,93 @@
       </div>
     </header>
 
+    <!-- RULES SECTION -->
+    <section class="rules-card">
+      <h2 class="title">Official Challenge Rules</h2>
+      <p class="subtitle">Mandatory protocol for run verification</p>
+      <ul class="rules-list normal-text">
+        <li>Must Record From Now On To Prove Legitimacy Of The Puzzle Completions</li>
+        <li>No Googling To Prove Skill</li>
+        <li>No Tutorials For Fairness</li>
+        <li>No LoopHoling (Pretty Straightforward)</li>
+        <li>Can't Access The Editor At All (to keep all the puzzles up to skill)</li>
+      </ul>
+    </section>
+
     <main>
       <!-- PUZZLE 1 -->
       <section class="puzzle-card" id="puzzle-1">
         <div class="card-header">
-          <h2>Module 01: Logic Sequence</h2>
+          <div>
+            <h2 class="title">Module 01: Number Theory Lock</h2>
+            <p class="subtitle">Mathematical deduction required</p>
+          </div>
           <span class="status" id="status-1">LOCKED</span>
         </div>
-        <p>Determine the 3-digit number from the clues below:</p>
-        <ul class="clues">
-          <li><strong>First digit:</strong> The only number that is neither prime nor composite (greater than 0).</li>
-          <li><strong>Second digit:</strong> Number of fingers on one human hand.</li>
-          <li><strong>Third digit:</strong> Number of sides on a standard triangle.</li>
+        <p class="normal-text">Determine the 3-digit integer ($XYZ$) from the mathematical properties below:</p>
+        <ul class="clues normal-text">
+          <li><strong>First digit ($X$):</strong> The smallest positive integer that has an odd number of positive divisors.</li>
+          <li><strong>Second digit ($Y$):</strong> The 3rd prime number in standard ascending order.</li>
+          <li><strong>Third digit ($Z$):</strong> Complete the narcissistic equation: $X^3 + Y^3 + Z^3 = 100X + 10Y + Z$.</li>
         </ul>
         <div class="input-group">
-          <input type="text" id="input-1" maxlength="3" placeholder="000">
-          <button onclick="checkPuzzle1()">Submit</button>
+          <input type="text" id="input-1" class="normal-text" maxlength="3" placeholder="000">
+          <button class="normal-text" onclick="checkPuzzle1()">Submit</button>
         </div>
-        <p class="feedback" id="feedback-1"></p>
+        <p class="feedback normal-text" id="feedback-1"></p>
       </section>
 
       <!-- PUZZLE 2 -->
       <section class="puzzle-card" id="puzzle-2">
         <div class="card-header">
-          <h2>Module 02: Cipher Decryption</h2>
+          <div>
+            <h2 class="title">Module 02: Mirror Cipher</h2>
+            <p class="subtitle">Cryptographic inversion protocol</p>
+          </div>
           <span class="status" id="status-2">LOCKED</span>
         </div>
-        <p>Shift each letter <strong>backwards by 1</strong> in the alphabet (e.g., B &rarr; A) to reveal the three number words:</p>
-        <div class="cipher-box">OJOF &nbsp;—&nbsp; AFSP &nbsp;—&nbsp; TJY</div>
+        <p class="normal-text">The English alphabet has been inverted symmetrically ($A \leftrightarrow Z$, $B \leftrightarrow Y$, $C \leftrightarrow X$). Decode the three number words:</p>
+        <div class="cipher-box normal-text">RMRI &nbsp;—&nbsp; AVIL &nbsp;—&nbsp; HRC</div>
         <div class="input-group">
-          <input type="text" id="input-2" maxlength="3" placeholder="000">
-          <button onclick="checkPuzzle2()">Decrypt</button>
+          <input type="text" id="input-2" class="normal-text" maxlength="3" placeholder="000">
+          <button class="normal-text" onclick="checkPuzzle2()">Decrypt</button>
         </div>
-        <p class="feedback" id="feedback-2"></p>
+        <p class="feedback normal-text" id="feedback-2"></p>
       </section>
 
       <!-- PUZZLE 3 -->
       <section class="puzzle-card" id="puzzle-3">
         <div class="card-header">
-          <h2>Module 03: Security Pattern</h2>
+          <div>
+            <h2 class="title">Module 03: Neural Grid Override</h2>
+            <p class="subtitle">High-speed spatial memory test</p>
+          </div>
           <span class="status" id="status-3">LOCKED</span>
         </div>
-        <p>Watch the grid flash 4 times, then repeat the exact pattern to bypass the firewall.</p>
+        <p class="normal-text">Observe the 3&times;3 security matrix flash a <strong>6-step sequence</strong>, then replicate the exact order without a single error.</p>
         <div class="memory-grid" id="memory-grid">
           <div class="tile" data-index="0"></div>
           <div class="tile" data-index="1"></div>
           <div class="tile" data-index="2"></div>
           <div class="tile" data-index="3"></div>
+          <div class="tile" data-index="4"></div>
+          <div class="tile" data-index="5"></div>
+          <div class="tile" data-index="6"></div>
+          <div class="tile" data-index="7"></div>
+          <div class="tile" data-index="8"></div>
         </div>
         <div class="input-group">
-          <button id="start-memory-btn" onclick="startMemoryGame()">Start Pattern</button>
+          <button id="start-memory-btn" class="normal-text" onclick="startMemoryGame()">Initiate Sequence</button>
         </div>
-        <p class="feedback" id="feedback-3"></p>
+        <p class="feedback normal-text" id="feedback-3"></p>
       </section>
     </main>
 
     <!-- FINAL VICTORY BANNER -->
     <div class="victory-banner hidden" id="victory-banner">
-      <h2>ACCESS GRANTED</h2>
-      <p>Master Code Reconstructed:</p>
+      <h2 class="title">ACCESS GRANTED</h2>
+      <p class="subtitle">All security modules bypassed legitimately</p>
+      <p class="normal-text">Master Code Reconstructed:</p>
       <div class="final-code">1, 5, 3, 9, 0, 6, 9, 8, 8</div>
     </div>
   </div>
