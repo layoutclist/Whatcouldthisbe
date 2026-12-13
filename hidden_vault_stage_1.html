@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Vault // Stage 1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js for synthesized sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti for Victory Screen -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Arial', 'Helvetica', 'sans-serif'],
+                        arial: ['Arial', 'Helvetica', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        vault: {
+                            bg: '#060913',
+                            card: '#0d1326',
+                            border: '#1e293b',
+                            cyan: '#06b6d4',
+                            gold: '#f59e0b',
+                            emerald: '#10b981',
+                            danger: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: normal;
+            background-color: #060913;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.07) 0%, transparent 45%),
+                linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .title-arial {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+
+        .normal-arial {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: normal;
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
+        }
+
+        .glow-emerald {
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+        }
+
+        .glow-gold {
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(6, 182, 212, 0.5); }
+            50% { border-color: rgba(6, 182, 212, 1); }
+        }
+
+        .active-tab-glow {
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 9999px;
+            background: #06b6d4;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+            border: 2px solid #ffffff;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Top Sticky Vault Telemetry & Code Display Bar -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-xl">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
+                <!-- Branding & Audio Toggle -->
+                <div class="flex items-center justify-between w-full lg:w-auto">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/40 flex items-center justify-center text-cyan-400 glow-cyan">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="title-arial text-lg sm:text-xl tracking-wide text-white">
+                                Hidden <span class="text-cyan-400">Vault</span>
+                            </h1>
+                            <p class="text-xs text-slate-400 font-mono">STAGE 1 // 9 NODES</p>
+                        </div>
+                    </div>
+
+                    <button id="audioToggleBtn" onclick="toggleAudio()" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-cyan-400 transition" title="Toggle Sound Effects">
+                        <span id="audioIconMobile">🔊</span>
+                    </button>
+                </div>
+
+                <!-- 9-Digit Master Vault Display -->
+                    <button id="openMasterLockBtn" onclick="openMasterModal()" class="normal-arial flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-amber-500/15 text-amber-400 border border-amber-500/50 hover:bg-amber-500/25 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                        </svg>
+                        <span>MASTER KEYPAD (<span id="solvedCountBadge" class="font-mono">0</span>/9)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+        <!-- Toast / Notification Banner -->
+        <div id="toastBanner" class="normal-arial hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl border shadow-2xl text-sm flex items-center gap-3 transition-all duration-300"></div>
+
+        <!-- Mandatory Challenge Rules Banner -->
+        <section class="mb-6 bg-rose-950/30 border border-rose-500/40 rounded-3xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-rose-500/20">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                    <h2 class="title-arial text-base sm:text-lg text-rose-400 tracking-wide">
+                        MANDATORY CHALLENGE RULES
+                    </h2>
+                </div>
+                <span class="font-mono text-xs text-rose-300/80 uppercase tracking-wider">
+                    STRICT ENFORCEMENT PROTOCOL
+                </span>
+            </div>
+            <ul class="normal-arial grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-sm text-slate-200">
+                <li class="flex items-center gap-2.5 bg-slate-950/60 border border-rose-500/25 rounded-xl px-3.5 py-2.5">
+                    <span class="text-rose-400">●</span>
+                    <span>Must Record From Now On</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-slate-950/60 border border-rose-500/25 rounded-xl px-3.5 py-2.5">
+                    <span class="text-rose-400">●</span>
+                    <span>No Googling</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-slate-950/60 border border-rose-500/25 rounded-xl px-3.5 py-2.5">
+                    <span class="text-rose-400">●</span>
+                    <span>No Tutorials</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-slate-950/60 border border-rose-500/25 rounded-xl px-3.5 py-2.5">
+                    <span class="text-rose-400">●</span>
+                    <span>No LoopHoling</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-slate-950/60 border border-rose-500/25 rounded-xl px-3.5 py-2.5 sm:col-span-2 lg:col-span-2">
+                    <span class="text-rose-400">●</span>
+                    <span>Cant Access The Editor At All</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Puzzle Selector Navigation Grid -->
+        <section class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="title-arial text-xs uppercase tracking-widest text-slate-400">Select Security Node</h2>
+                <span class="text-xs font-mono text-cyan-400" id="progressPercentText">0% Decrypted</span>
+            </div>
+            <div id="puzzleNavGrid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Active Puzzle Workspace Card -->
+        <section id="puzzleWorkspace" class="bg-vault-card border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+            <!-- Top Decorative Accent Line -->
+            <div id="workspaceAccentLine" class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-amber-500"></div>
+
+            <!-- Puzzle Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800/80">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span id="puzzleNodeBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                            NODE 01
+                        </span>
+                        <span id="puzzleStatusBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300">
+                            ACTIVE
+                        </span>
+                    </div>
+                    <h3 id="puzzleTitle" class="title-arial text-xl sm:text-2xl text-white tracking-tight">
+                        Caesar Cipher Decryption
+                    </h3>
+                </div>
+
+                <!-- Hint Toggle Button -->
+                <button onclick="toggleHint()" class="normal-arial self-start sm:self-center flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-400 text-xs transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                    <span>Need a Hint?</span>
+                </button>
+            </div>
+
+            <!-- Collapsible Hint Box -->
+            <div id="hintBox" class="normal-arial hidden mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm flex items-start gap-3">
+                <span class="text-lg">💡</span>
+                <div>
+                    <p class="font-mono text-amber-400 text-xs uppercase mb-0.5">Decryption Hint</p>
+                    <p id="hintText" class="leading-relaxed normal-arial"></p>
+                </div>
+            </div>
+
+            <!-- Dynamic Puzzle Interactive Stage -->
+            <div id="puzzleStage" class="normal-arial min-h-[260px] flex flex-col justify-center">
+                <!-- Rendered dynamically for the active puzzle -->
+            </div>
+
+            <!-- Bottom Navigation Controls -->
+            <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-4">
+                <button id="prevPuzzleBtn" onclick="navigatePuzzle(-1)" class="normal-arial px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    ← Previous Node
+                </button>
+
+                <div class="text-xs font-mono text-slate-500 hidden sm:block">
+                    NODE <span id="footerNodeIndex">1</span> OF 9
+                </div>
+
+                <button id="nextPuzzleBtn" onclick="navigatePuzzle(1)" class="normal-arial px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm transition shadow-lg shadow-cyan-500/20">
+                    Next Node →
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Master Keypad Modal (Final Code Verification) -->
+    <div id="masterModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeMasterModal()" class="normal-arial absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                ✕
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto mb-3 glow-gold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                    </svg>
+                </div>
+                <h3 class="title-arial text-xl text-white">MASTER VAULT KEYPAD</h3>
+                <p class="font-mono text-xs text-slate-400 mt-1">Enter the 9-digit sequence unlocked from all security nodes.</p>
+            </div>
+
+            <!-- Keypad Screen -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 mb-4 text-center">
+                <div id="keypadDisplay" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-widest text-amber-400 min-h-[36px]">
+                    _ _ _ - _ _ _ - _ _ _
+                </div>
+            </div>
+
+            <!-- Quick Auto-Fill if all 9 solved -->
+            <div id="autoFillContainer" class="hidden mb-4">
+                <button onclick="autoFillSolvedCode()" class="normal-arial w-full py-2 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs hover:bg-emerald-500/25 transition">
+                    ⚡ AUTO-LOAD COLLECTED DIGITS
+                </button>
+            </div>
+
+            <!-- Numeric Keypad Grid -->
+            <div class="grid grid-cols-3 gap-2.5 mb-5">
+                <button onclick="pressKeypad('1')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">1</button>
+                <button onclick="pressKeypad('2')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">2</button>
+                <button onclick="pressKeypad('3')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">3</button>
+                <button onclick="pressKeypad('4')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">4</button>
+                <button onclick="pressKeypad('5')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">5</button>
+                <button onclick="pressKeypad('6')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">6</button>
+                <button onclick="pressKeypad('7')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">7</button>
+                <button onclick="pressKeypad('8')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">8</button>
+                <button onclick="pressKeypad('9')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">9</button>
+                <button onclick="clearKeypad()" class="normal-arial py-3.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-sm text-rose-400 transition">CLR</button>
+                <button onclick="pressKeypad('0')" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg text-white transition">0</button>
+                <button onclick="backspaceKeypad()" class="normal-arial py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-300 transition">⌫</button>
+            </div>
+
+            <button onclick="verifyMasterCode()" class="normal-arial w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-sm tracking-wider shadow-lg shadow-amber-500/25 transition">
+                ENGAGE UNLOCK SEQUENCE
+            </button>
+        </div>
+    </div>
+
+    <!-- Victory Screen Overlay -->
+    <div id="victoryOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+        <div class="max-w-xl w-full bg-slate-900 border-2 border-emerald-500/60 rounded-3xl p-8 sm:p-10 text-center shadow-2xl glow-emerald my-auto">
+            <div class="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto mb-6 text-emerald-400">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>
+                </svg>
+            </div>
+
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold tracking-widest uppercase">
+                Access Granted
+            </span>
+            <h2 class="title-arial text-3xl sm:text-4xl text-white mt-3 mb-2 tracking-tight">
+                VAULT UNLOCKED
+            </h2>
+            <p class="normal-arial text-slate-400 text-sm sm:text-base mb-6">
+                All 9 cryptographic nodes have been bypassed. Master override sequence verified:
+            </p>
+
+            <!-- Final Master Code Showcase -->
+            <div class="bg-slate-950 border border-emerald-500/40 rounded-2xl p-5 mb-6">
+                <p class="text-xs font-mono text-slate-500 uppercase mb-1">Master Override Code</p>
+                <div class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-widest">
+                    153-906-988
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="copyMasterCode()" class="normal-arial px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-sm transition">
+                    📋 Copy Code
+                </button>
+                <button onclick="resetGame()" class="normal-arial px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm transition shadow-lg shadow-emerald-500/25">
+                    ↻ Play Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. MASTER CONFIGURATION & STATE
+        // ==========================================
+        // Exact target 9-digit code requested: 1, 5, 3, 9, 0, 6, 9, 8, 8
+        const TARGET_DIGITS = [1, 5, 3, 9, 0, 6, 9, 8, 8];
+
+        const PUZZLES = [
+            {
+                id: 0,
+                digit: 1,
+                codeName: "NODE 01",
+                title: "Caesar Cipher Decryption",
+                hint: "Shift each letter in 'R Q H' backward by 3 steps in the alphabet (R → O, Q → N, H → E). That spells a number word!"
+            },
+            {
+                id: 1,
+                digit: 5,
+                codeName: "NODE 02",
+                title: "Fibonacci Sequence Matrix",
+                hint: "Each number is the sum of the two preceding numbers: 1 + 1 = 2, 1 + 2 = 3, 2 + 3 = ?."
+            },
+            {
+                id: 2,
+                digit: 3,
+                codeName: "NODE 03",
+                title: "Neural Pulse Memory",
+                hint: "Watch the 4-step light sequence carefully and repeat the exact colors. Complete the sequence to extract the node digit."
+            },
+            {
+                id: 3,
+                digit: 9,
+                codeName: "NODE 04",
+                title: "Circuit Voltage Alignment",
+                hint: "Each switch adds a specific voltage (Switch A = +4V, Switch B = +3V, Switch C = +2V). Turn ON all three switches to reach 9V."
+            },
+            {
+                id: 4,
+                digit: 0,
+                codeName: "NODE 05",
+                title: "The Paradox Riddle",
+                hint: "Think of the digit that represents nothingness on its own, yet multiplies numbers by ten when placed to their right."
+            },
+            {
+                id: 5,
+                digit: 6,
+                codeName: "NODE 06",
+                title: "Quantum Equation Lock",
+                hint: "Solve for X: (3 × X) + 4 = 22. Subtract 4 from 22 to get 18, then divide 18 by 3."
+            },
+            {
+                id: 6,
+                digit: 9,
+                codeName: "NODE 07",
+                title: "Binary Pulse Decoder",
+                hint: "In 4-bit binary (8 - 4 - 2 - 1), the code 1001 means (1×8) + (0×4) + (0×2) + (1×1) = 9."
+            },
+            {
+                id: 7,
+                digit: 8,
+                codeName: "NODE 08",
+                title: "Harmonic Frequency Tuner",
+                hint: "Adjust Alpha Wave to 80 Hz and Beta Wave to 40 Hz so the resonance wave locks into alignment."
+            },
+            {
+                id: 8,
+                digit: 8,
+                codeName: "NODE 09",
+                title: "Vault Core Ring Alignment",
+                hint: "Rotate all three concentric security rings until every glowing marker points straight UP (0° / North)."
+            }
+        ];
+
+        let state = {
+            currentPuzzle: 0,
+            solved: Array(9).fill(false),
+            hintVisible: false,
+            audioEnabled: true,
+            keypadInput: "",
+            // Puzzle-specific transient states
+            p3Sequence: [0, 2, 1, 3], // Cyan, Emerald, Gold, Rose
+            p3UserStep: 0,
+            p3IsPlaying: false,
+            p4Switches: [false, false, false],
+            p8SliderA: 30,
+            p8SliderB: 75,
+            p9Angles: [90, 180, 270] // Degrees off from 0
+        };
+
+        // ==========================================
+        // 2. SYNTHESIZED SOUND EFFECTS (TONE.JS)
+        // ==========================================
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.01, decay: 0.15, sustain: 0.05, release: 0.3 }
+                }).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playTone(note, duration = "16n") {
+            if (!state.audioEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                synth.triggerAttackRelease(note, duration);
+            } catch (e) {
+                // Ignore audio context restrictions if not interacted yet
+            }
+        }
+
+        function playSuccessSound() {
+            if (!state.audioEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') Tone.start();
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                synth.triggerAttackRelease("G5", "8n", now + 0.16);
+            } catch (e) {}
+        }
+
+        function playErrorSound() {
+            if (!state.audioEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') Tone.start();
+                synth.triggerAttackRelease("A2", "8n");
+            } catch (e) {}
+        }
+
+        function toggleAudio() {
+            state.audioEnabled = !state.audioEnabled;
+            const icon = state.audioEnabled ? "🔊" : "🔇";
+            document.getElementById("audioIconMobile").textContent = icon;
+            document.getElementById("audioIconDesktop").textContent = icon;
+            showToast(state.audioEnabled ? "Audio feedback enabled" : "Audio feedback muted", "info");
+        }
+
+        // ==========================================
+        // 3. UI RENDERING & NAVIGATION
+        // ==========================================
+        function renderTopVaultBar() {
+            const groups = [
+                document.getElementById("digitGroup1"),
+                document.getElementById("digitGroup2"),
+                document.getElementById("digitGroup3")
+            ];
+            groups.forEach(g => g.innerHTML = "");
+
+            TARGET_DIGITS.forEach((digit, idx) => {
+                const groupIdx = Math.floor(idx / 3);
+                const isSolved = state.solved[idx];
+                const slot = document.createElement("button");
+                slot.onclick = () => selectPuzzle(idx);
+                slot.title = isSolved ? `Node ${idx + 1} Unlocked: ${digit}` : `Node ${idx + 1} Locked`;
+                slot.className = `w-7 h-9 sm:w-9 sm:h-11 rounded-lg font-mono font-extrabold text-sm sm:text-lg flex items-center justify-center border transition-all duration-300 ${
+                    isSolved
+                        ? "bg-emerald-500/20 border-emerald-400 text-emerald-300 glow-emerald"
+                        : "bg-slate-950 border-slate-700 text-slate-600 hover:border-slate-500"
+                }`;
+                slot.textContent = isSolved ? digit : "_";
+                groups[groupIdx].appendChild(slot);
+            });
+
+            const solvedCount = state.solved.filter(Boolean).length;
+            document.getElementById("solvedCountBadge").textContent = solvedCount;
+            document.getElementById("progressPercentText").textContent = `${Math.round((solvedCount / 9) * 100)}% Decrypted`;
+
+            const masterBtn = document.getElementById("openMasterLockBtn");
+            if (solvedCount === 9) {
+                masterBtn.classList.add("glow-gold", "animate-pulse");
+            } else {
+                masterBtn.classList.remove("glow-gold", "animate-pulse");
+            }
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById("puzzleNavGrid");
+            grid.innerHTML = "";
+
+            PUZZLES.forEach((p, idx) => {
+                const isSolved = state.solved[idx];
+                const isActive = state.currentPuzzle === idx;
+
+                const btn = document.createElement("button");
+                btn.onclick = () => selectPuzzle(idx);
+
+                let baseClasses = "p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between relative ";
+                if (isActive) {
+                    baseClasses += "bg-slate-800/90 border-cyan-400 active-tab-glow shadow-lg ";
+                } else if (isSolved) {
+                    baseClasses += "bg-emerald-950/30 border-emerald-500/40 hover:border-emerald-400 ";
+                } else {
+                    baseClasses += "bg-slate-900/70 border-slate-800 hover:border-slate-600 ";
+                }
+
+                btn.className = baseClasses;
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between w-full mb-1">
+                        <span class="font-mono text-[11px] font-bold ${isActive ? 'text-cyan-400' : isSolved ? 'text-emerald-400' : 'text-slate-400'}">
+                            #${idx + 1}
+                        </span>
+                        <span class="text-xs font-mono font-extrabold ${isSolved ? 'text-emerald-400' : 'text-slate-600'}">
+                            ${isSolved ? `[${p.digit}]` : '🔒'}
+                        </span>
+                    </div>
+                    <div class="text-[11px] normal-arial truncate ${isActive ? 'text-white' : 'text-slate-300'}">
+                        ${p.title.split(' ')[0]}
+                    </div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectPuzzle(index) {
+            playTone("C4", "32n");
+            state.currentPuzzle = index;
+            state.hintVisible = false;
+            document.getElementById("hintBox").classList.add("hidden");
+            renderWorkspace();
+            renderNavGrid();
+        }
+
+        function navigatePuzzle(delta) {
+            const next = state.currentPuzzle + delta;
+            if (next >= 0 && next < 9) {
+                selectPuzzle(next);
+            }
+        }
+
+        function toggleHint() {
+            playTone("E4", "32n");
+            state.hintVisible = !state.hintVisible;
+            const box = document.getElementById("hintBox");
+            if (state.hintVisible) {
+                document.getElementById("hintText").textContent = PUZZLES[state.currentPuzzle].hint;
+                box.classList.remove("hidden");
+            } else {
+                box.classList.add("hidden");
+            }
+        }
+
+        function unlockNode(index) {
+            if (!state.solved[index]) {
+                state.solved[index] = true;
+                playSuccessSound();
+                renderTopVaultBar();
+                renderNavGrid();
+                renderWorkspace();
+
+                const solvedTotal = state.solved.filter(Boolean).length;
+                if (solvedTotal === 9) {
+                    showToast(`All 9 digits unlocked! Opening Master Vault Keypad...`, "success");
+                    setTimeout(() => openMasterModal(), 900);
+                } else {
+                    showToast(`Node 0${index + 1} Bypassed! Digit [${TARGET_DIGITS[index]}] added to Vault Bar.`, "success");
+                }
+            }
+        }
+
+        // ==========================================
+        // 4. RENDER INDIVIDUAL PUZZLES
+        // ==========================================
+        function renderWorkspace() {
+            const idx = state.currentPuzzle;
+            const puzzle = PUZZLES[idx];
+            const isSolved = state.solved[idx];
+
+            document.getElementById("puzzleNodeBadge").textContent = puzzle.codeName;
+            document.getElementById("puzzleTitle").textContent = puzzle.title;
+            document.getElementById("footerNodeIndex").textContent = idx + 1;
+
+            const statusBadge = document.getElementById("puzzleStatusBadge");
+            if (isSolved) {
+                statusBadge.textContent = `SOLVED // DIGIT: ${puzzle.digit}`;
+                statusBadge.className = "px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+            } else {
+                statusBadge.textContent = "LOCKED // IN PROGRESS";
+                statusBadge.className = "px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30";
+            }
+
+            document.getElementById("prevPuzzleBtn").disabled = idx === 0;
+            const nextBtn = document.getElementById("nextPuzzleBtn");
+            if (idx === 8) {
+                nextBtn.textContent = "Open Master Keypad →";
+                nextBtn.onclick = openMasterModal;
+            } else {
+                nextBtn.textContent = "Next Node →";
+                nextBtn.onclick = () => navigatePuzzle(1);
+            }
+
+            const stage = document.getElementById("puzzleStage");
+            stage.innerHTML = "";
+
+            // Render specific puzzle UI
+            switch (idx) {
+                case 0: renderPuzzle1_Caesar(stage, isSolved); break;
+                case 1: renderPuzzle2_Fibonacci(stage, isSolved); break;
+                case 2: renderPuzzle3_Memory(stage, isSolved); break;
+                case 3: renderPuzzle4_Switches(stage, isSolved); break;
+                case 4: renderPuzzle5_Riddle(stage, isSolved); break;
+                case 5: renderPuzzle6_Equation(stage, isSolved); break;
+                case 6: renderPuzzle7_Binary(stage, isSolved); break;
+                case 7: renderPuzzle8_Frequency(stage, isSolved); break;
+                case 8: renderPuzzle9_Rings(stage, isSolved); break;
+            }
+        }
+
+        // --- PUZZLE 1: Caesar Cipher (Reveals 1) ---
+        function renderPuzzle1_Caesar(stage, isSolved) {
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full text-center space-y-6 normal-arial">
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Intercepted transmission encrypted with a <span class="text-cyan-400">Caesar Shift (-3)</span>. Decode the three-letter word and enter its numeric value.
+                    </p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+                        <div class="text-xs font-mono text-slate-500 uppercase mb-2">Encrypted Ciphertext</div>
+                        <div class="font-mono text-4xl sm:text-5xl font-extrabold tracking-[0.4em] text-cyan-400 pl-3">
+                            R Q H
+                        </div>
+                        <div class="mt-4 text-xs font-mono text-slate-400">
+                            A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <input id="p1Input" type="text" maxlength="10" placeholder="Enter decoded word or digit..." 
+                            value="${isSolved ? 'ONE (1)' : ''}" ${isSolved ? 'disabled' : ''}
+                            class="normal-arial px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-center text-white uppercase tracking-wider">
+                        <button onclick="checkPuzzle1()" ${isSolved ? 'disabled' : ''}
+                            class="normal-arial px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-emerald-600 text-slate-950 transition">
+                            ${isSolved ? '✓ UNLOCKED' : 'DECRYPT'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPuzzle1() {
+            const val = document.getElementById("p1Input").value.trim().toUpperCase();
+            if (val === "1" || val === "ONE") {
+                unlockNode(0);
+            } else {
+                triggerShake("p1Input");
+                showToast("Incorrect decryption. Shift each letter 3 places backward.", "error");
+            }
+        }
+
+        // --- PUZZLE 2: Fibonacci Pattern Matrix (Reveals 5) ---
+        function renderPuzzle2_Fibonacci(stage, isSolved) {
+            const sequence = [1, 1, 2, 3, "?"];
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full text-center space-y-6 normal-arial">
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Analyze the growth sequence below and select the missing harmonic value to stabilize Node 02.
+                    </p>
+                    <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                        ${sequence.map((num, i) => `
+                            <div class="py-4 sm:py-6 rounded-2xl border font-mono text-2xl sm:text-3xl font-extrabold flex items-center justify-center ${
+                                i === 4 
+                                    ? (isSolved ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-cyan-500/15 border-cyan-400 text-cyan-400 animate-pulse') 
+                                    : 'bg-slate-950 border-slate-800 text-white'
+                            }">
+                                ${i === 4 && isSolved ? '5' : num}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="grid grid-cols-4 gap-3 pt-2">
+                        ${[4, 5, 6, 8].map(choice => `
+                            <button onclick="checkPuzzle2(${choice})" ${isSolved ? 'disabled' : ''}
+                                class="normal-arial py-3.5 rounded-xl text-lg border transition ${
+                                    isSolved && choice === 5
+                                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+                                        : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-white'
+                                }">
+                                ${choice}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPuzzle2(choice) {
+            if (choice === 5) {
+                unlockNode(1);
+            } else {
+                playErrorSound();
+                showToast(`Value ${choice} disrupts the sequence. Add the previous two numbers together.`, "error");
+            }
+        }
+
+        // --- PUZZLE 3: Neural Pulse Memory / Simon Says (Reveals 3) ---
+        function renderPuzzle3_Memory(stage, isSolved) {
+            const pads = [
+                { id: 0, label: "ALPHA", color: "bg-cyan-500", border: "border-cyan-400" },
+                { id: 1, label: "BETA", color: "bg-emerald-500", border: "border-emerald-400" },
+                { id: 2, label: "GAMMA", color: "bg-amber-500", border: "border-amber-400" },
+                { id: 3, label: "DELTA", color: "bg-rose-500", border: "border-rose-400" }
+            ];
+
+            stage.innerHTML = `
+                <div class="max-w-md mx-auto w-full text-center space-y-5 normal-arial">
+                    <p class="text-slate-300 text-sm">
+                        Press <span class="text-cyan-400">Transmit Pulse</span>, observe the 4-node light pattern, and replicate it in exact order.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-xs mx-auto">
+                        ${pads.map(pad => `
+                            <button id="memPad_${pad.id}" onclick="handleMemoryPadClick(${pad.id})" ${isSolved ? 'disabled' : ''}
+                                class="normal-arial h-24 sm:h-28 rounded-2xl bg-slate-950 border-2 ${pad.border} opacity-60 hover:opacity-90 transition-all duration-150 flex flex-col items-center justify-center text-xs tracking-wider text-white">
+                                <span class="w-4 h-4 rounded-full ${pad.color} mb-2"></span>
+                                ${pad.label}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center justify-center gap-4">
+                        <button id="startMemBtn" onclick="playMemorySequence()" ${isSolved ? 'disabled' : ''}
+                            class="normal-arial px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-emerald-600 text-slate-950 text-xs uppercase tracking-wider transition">
+                            ${isSolved ? '✓ SEQUENCE VERIFIED' : '▶ TRANSMIT PULSE'}
+                        </button>
+                        <span id="memStatusText" class="text-xs font-mono text-slate-400">
+                            ${isSolved ? '4 / 4 Matched' : `Progress: ${state.p3UserStep} / 4`}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function flashMemoryPad(padId) {
+            const notes = ["C4", "E4", "G4", "B4"];
+            playTone(notes[padId], "8n");
+            const el = document.getElementById(`memPad_${padId}`);
+            if (!el) return;
+            el.classList.remove("opacity-60", "bg-slate-950");
+            const activeColors = ["bg-cyan-500/40", "bg-emerald-500/40", "bg-amber-500/40", "bg-rose-500/40"];
+            el.classList.add("opacity-100", "scale-95", activeColors[padId]);
+
+            setTimeout(() => {
+                el.classList.remove("opacity-100", "scale-95", activeColors[padId]);
+                el.classList.add("opacity-60", "bg-slate-950");
+            }, 350);
+        }
+
+        function playMemorySequence() {
+            if (state.p3IsPlaying || state.solved[2]) return;
+            state.p3IsPlaying = true;
+            state.p3UserStep = 0;
+            const statusEl = document.getElementById("memStatusText");
+            if (statusEl) statusEl.textContent = "Transmitting...";
+
+            state.p3Sequence.forEach((padId, idx) => {
+                setTimeout(() => {
+                    flashMemoryPad(padId);
+                    if (idx === state.p3Sequence.length - 1) {
+                        setTimeout(() => {
+                            state.p3IsPlaying = false;
+                            if (statusEl) statusEl.textContent = "Your turn (0 / 4)";
+                        }, 400);
+                    }
+                }, idx * 600);
+            });
+        }
+
+        function handleMemoryPadClick(padId) {
+            if (state.p3IsPlaying || state.solved[2]) return;
+            flashMemoryPad(padId);
+
+            const expected = state.p3Sequence[state.p3UserStep];
+            if (padId === expected) {
+                state.p3UserStep++;
+                const statusEl = document.getElementById("memStatusText");
+                if (statusEl) statusEl.textContent = `Progress: ${state.p3UserStep} / 4`;
+
+                if (state.p3UserStep === state.p3Sequence.length) {
+                    unlockNode(2);
+                }
+            } else {
+                state.p3UserStep = 0;
+                playErrorSound();
+                const statusEl = document.getElementById("memStatusText");
+                if (statusEl) statusEl.textContent = "Mismatch! Press Transmit Pulse.";
+                showToast("Pattern mismatch! Press Transmit Pulse to watch again.", "error");
+            }
+        }
+
+        // --- PUZZLE 4: Circuit Voltage Switches (Reveals 9) ---
+        function renderPuzzle4_Switches(stage, isSolved) {
+            const values = [4, 3, 2];
+            const currentVoltage = state.p4Switches.reduce((acc, on, i) => acc + (on ? values[i] : 0), 0);
+
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full text-center space-y-6 normal-arial">
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Engage the circuit relays below to supply an exact output of <span class="text-cyan-400 font-mono">9.0 VOLTS</span> to the node capacitor.
+                    </p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                            <span>CURRENT OUTPUT: <strong class="text-white text-base">${currentVoltage}V</strong></span>
+                            <span>TARGET: <strong class="text-emerald-400 text-base">9V</strong></span>
+                        </div>
+                        <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-full transition-all duration-300 ${currentVoltage === 9 ? 'bg-emerald-500' : 'bg-cyan-500'}" 
+                                style="width: ${(currentVoltage / 9) * 100}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        ${values.map((v, i) => {
+                            const on = isSolved ? true : state.p4Switches[i];
+                            return `
+                                <button onclick="toggleSwitch4(${i})" ${isSolved ? 'disabled' : ''}
+                                    class="normal-arial p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${
+                                        on 
+                                            ? 'bg-cyan-500/15 border-cyan-400 text-white glow-cyan' 
+                                            : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-600'
+                                    }">
+                                    <span class="font-mono text-xs text-slate-400">RELAY ${String.fromCharCode(65 + i)}</span>
+                                    <span class="font-mono text-xl text-cyan-400">+${v}V</span>
+                                    <span class="px-3 py-1 rounded-full text-[11px] ${on ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'}">
+                                        ${on ? 'ON' : 'OFF'}
+                                    </span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleSwitch4(idx) {
+            if (state.solved[3]) return;
+            playTone("D4", "32n");
+            state.p4Switches[idx] = !state.p4Switches[idx];
+            const values = [4, 3, 2];
+            const total = state.p4Switches.reduce((acc, on, i) => acc + (on ? values[i] : 0), 0);
+            renderWorkspace();
+            if (total === 9) {
+                unlockNode(3);
+            }
+        }
+
+        // --- PUZZLE 5: Riddle / Wordplay (Reveals 0) ---
+        function renderPuzzle5_Riddle(stage, isSolved) {
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full text-center space-y-6 normal-arial">
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 relative">
+                        <span class="text-3xl mb-2 block">📜</span>
+                        <blockquote class="italic text-slate-200 text-base sm:text-lg leading-relaxed normal-arial">
+                            "I hold no value when I stand alone, yet placed behind another I multiply its throne. I am the start of eternity and the void before one. What digit am I?"
+                        </blockquote>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-3">
+                        ${[0, 1, 7, 9].map(num => `
+                            <button onclick="checkPuzzle5(${num})" ${isSolved ? 'disabled' : ''}
+                                class="normal-arial py-3.5 rounded-xl text-xl border transition ${
+                                    isSolved && num === 0
+                                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+                                        : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-white'
+                                }">
+                                ${num}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPuzzle5(num) {
+            if (num === 0) {
+                unlockNode(4);
+            } else {
+                playErrorSound();
+                showToast("Not quite. Read the riddle carefully: 'the void before one'.", "error");
+            }
+        }
+
+        // --- PUZZLE 6: Mini Math Equation Lock (Reveals 6) ---
+        function renderPuzzle6_Equation(stage, isSolved) {
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full text-center space-y-6 normal-arial">
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Calculate the missing variable <span class="text-cyan-400 font-mono">X</span> to balance the security algorithm.
+                    </p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 font-mono text-2xl sm:text-4xl font-extrabold text-white tracking-wider">
+                        ( 3 × <span class="text-cyan-400 underline decoration-dashed">X</span> ) + 4 = 22
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <input id="p6Input" type="number" min="0" max="9" placeholder="Value of X"
+                            value="${isSolved ? '6' : ''}" ${isSolved ? 'disabled' : ''}
+                            class="normal-arial px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-center text-xl text-white w-full sm:w-40">
+                        <button onclick="checkPuzzle6()" ${isSolved ? 'disabled' : ''}
+                            class="normal-arial px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-emerald-600 text-slate-950 transition">
+                            ${isSolved ? '✓ VERIFIED' : 'SUBMIT X'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPuzzle6() {
+            const val = parseInt(document.getElementById("p6Input").value, 10);
+            if (val === 6) {
+                unlockNode(5);
+            } else {
+                triggerShake("p6Input");
+                showToast("Equation unbalanced. Try again!", "error");
+            }
+        }
+
+        // --- PUZZLE 7: Binary Pulse Decoder (Reveals 9) ---
+        function renderPuzzle7_Binary(stage, isSolved) {
+            const bits = [
+                { weight: 8, bit: 1 },
+                { weight: 4, bit: 0 },
+                { weight: 2, bit: 0 },
+                { weight: 1, bit: 1 }
+            ];
+
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full text-center space-y-6 normal-arial">
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Decode the 4-bit binary transmission below using the positional weights shown beneath each bit.
+                    </p>
+                    <div class="grid grid-cols-4 gap-3 max-w-sm mx-auto">
+                        ${bits.map(b => `
+                            <div class="bg-slate-950 border ${b.bit ? 'border-cyan-400/60' : 'border-slate-800'} rounded-2xl p-4">
+                                <div class="font-mono text-3xl font-extrabold ${b.bit ? 'text-cyan-400' : 'text-slate-600'}">
+                                    ${b.bit}
+                                </div>
+                                <div class="mt-2 pt-2 border-t border-slate-800 font-mono text-xs text-slate-400">
+                                    Weight: ${b.weight}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-3 pt-2">
+                        ${[5, 7, 8, 9].map(ans => `
+                            <button onclick="checkPuzzle7(${ans})" ${isSolved ? 'disabled' : ''}
+                                class="normal-arial py-3.5 rounded-xl text-lg border transition ${
+                                    isSolved && ans === 9
+                                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+                                        : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-white'
+                                }">
+                                ${ans}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPuzzle7(ans) {
+            if (ans === 9) {
+                unlockNode(6);
+            } else {
+                playErrorSound();
+                showToast("Binary mismatch. Sum the weights where the bit is 1 (8 + 1).", "error");
+            }
+        }
+
+        // --- PUZZLE 8: Harmonic Frequency Tuner (Reveals 8) ---
+        function renderPuzzle8_Frequency(stage, isSolved) {
+            const valA = isSolved ? 80 : state.p8SliderA;
+            const valB = isSolved ? 40 : state.p8SliderB;
+            const diff = Math.abs(valA - 80) + Math.abs(valB - 40);
+
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full space-y-6 normal-arial">
+                    <p class="text-slate-300 text-sm sm:text-base text-center">
+                        Calibrate both oscillators to match the target vault resonance: <span class="text-cyan-400 font-mono">Alpha = 80 Hz</span> and <span class="text-amber-400 font-mono">Beta = 40 Hz</span>.
+                    </p>
+
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-5">
+                        <!-- Oscillator A -->
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-2">
+                                <span class="text-cyan-400">ALPHA OSCILLATOR (Target: 80 Hz)</span>
+                                <span id="sliderAVal" class="text-white">${valA} Hz</span>
+                            </div>
+                            <input type="range" min="10" max="100" step="5" value="${valA}" ${isSolved ? 'disabled' : ''}
+                                oninput="updateFrequencySliders(this.value, null)" class="w-full">
+                        </div>
+
+                        <!-- Oscillator B -->
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-2">
+                                <span class="text-amber-400">BETA OSCILLATOR (Target: 40 Hz)</span>
+                                <span id="sliderBVal" class="text-white">${valB} Hz</span>
+                            </div>
+                            <input type="range" min="10" max="100" step="5" value="${valB}" ${isSolved ? 'disabled' : ''}
+                                oninput="updateFrequencySliders(null, this.value)" class="w-full">
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-400">SIGNAL SYNC:</span>
+                            <span id="syncStatusText" class="${diff === 0 ? 'text-emerald-400 font-bold' : 'text-amber-400'}">
+                                ${diff === 0 ? '100% LOCKED' : `${Math.max(0, 100 - diff)}% ALIGNED`}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateFrequencySliders(newA, newB) {
+            if (state.solved[7]) return;
+            if (newA !== null) state.p8SliderA = parseInt(newA, 10);
+            if (newB !== null) state.p8SliderB = parseInt(newB, 10);
+
+            document.getElementById("sliderAVal").textContent = `${state.p8SliderA} Hz`;
+            document.getElementById("sliderBVal").textContent = `${state.p8SliderB} Hz`;
+
+            const diff = Math.abs(state.p8SliderA - 80) + Math.abs(state.p8SliderB - 40);
+            const syncText = document.getElementById("syncStatusText");
+            syncText.textContent = diff === 0 ? "100% LOCKED" : `${Math.max(0, 100 - diff)}% ALIGNED`;
+
+            if (diff === 0) {
+                unlockNode(7);
+            }
+        }
+
+        // --- PUZZLE 9: Concentric Vault Ring Alignment (Reveals 8) ---
+        function renderPuzzle9_Rings(stage, isSolved) {
+            const angles = isSolved ? [0, 0, 0] : state.p9Angles;
+            const ringNames = ["OUTER RING", "MIDDLE RING", "INNER CORE"];
+
+            stage.innerHTML = `
+                <div class="max-w-lg mx-auto w-full text-center space-y-6 normal-arial">
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Rotate all three concentric vault tumblers until every alignment notch points straight <span class="text-emerald-400">UP (0°)</span>.
+                    </p>
+
+                    <!-- Visual Concentric Rings -->
+                    <div class="relative w-52 h-52 mx-auto flex items-center justify-center">
+                        <!-- Top Target Indicator -->
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-emerald-400 font-mono text-xs font-extrabold">
+                            ▼ 0°
+                        </div>
+
+                        <!-- Outer Ring -->
+                        <div style="transform: rotate(${angles[0]}deg)" class="w-48 h-48 rounded-full border-4 ${angles[0] === 0 ? 'border-emerald-400' : 'border-cyan-500/60'} transition-transform duration-300 flex items-start justify-center p-1">
+                            <span class="w-3 h-3 rounded-full ${angles[0] === 0 ? 'bg-emerald-400' : 'bg-cyan-400'}"></span>
+                        </div>
+
+                        <!-- Middle Ring -->
+                        <div style="transform: rotate(${angles[1]}deg)" class="absolute w-32 h-32 rounded-full border-4 ${angles[1] === 0 ? 'border-emerald-400' : 'border-amber-500/60'} transition-transform duration-300 flex items-start justify-center p-1">
+                            <span class="w-3 h-3 rounded-full ${angles[1] === 0 ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                        </div>
+
+                        <!-- Inner Ring -->
+                        <div style="transform: rotate(${angles[2]}deg)" class="absolute w-16 h-16 rounded-full border-4 ${angles[2] === 0 ? 'border-emerald-400' : 'border-rose-500/60'} transition-transform duration-300 flex items-start justify-center p-1">
+                            <span class="w-2.5 h-2.5 rounded-full ${angles[2] === 0 ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Ring Rotation Buttons -->
+                    <div class="grid grid-cols-3 gap-3">
+                        ${ringNames.map((name, idx) => `
+                            <button onclick="rotateVaultRing(${idx})" ${isSolved ? 'disabled' : ''}
+                                class="normal-arial p-3 rounded-xl border transition text-xs flex flex-col items-center gap-1 ${
+                                    angles[idx] === 0 
+                                        ? 'bg-emerald-500/15 border-emerald-400 text-emerald-300' 
+                                        : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-white'
+                                }">
+                                <span>${name}</span>
+                                <span class="text-sm font-mono">${angles[idx]}° ↻</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function rotateVaultRing(idx) {
+            if (state.solved[8]) return;
+            playTone("F4", "32n");
+            state.p9Angles[idx] = (state.p9Angles[idx] + 90) % 360;
+            renderWorkspace();
+            if (state.p9Angles.every(a => a === 0)) {
+                unlockNode(8);
+            }
+        }
+
+        // ==========================================
+        // 5. MASTER KEYPAD & VICTORY SEQUENCE
+        // ==========================================
+        function openMasterModal() {
+            playTone("G4", "32n");
+            document.getElementById("masterModal").classList.remove("hidden");
+            const allSolved = state.solved.every(Boolean);
+            const autoFillBox = document.getElementById("autoFillContainer");
+            if (allSolved) {
+                autoFillBox.classList.remove("hidden");
+            } else {
+                autoFillBox.classList.add("hidden");
+            }
+            updateKeypadDisplay();
+        }
+
+        function closeMasterModal() {
+            document.getElementById("masterModal").classList.add("hidden");
+        }
+
+        function pressKeypad(digit) {
+            if (state.keypadInput.length < 9) {
+                playTone("C5", "32n");
+                state.keypadInput += digit;
+                updateKeypadDisplay();
+            }
+        }
+
+        function clearKeypad() {
+            playTone("A3", "32n");
+            state.keypadInput = "";
+            updateKeypadDisplay();
+        }
+
+        function backspaceKeypad() {
+            playTone("B3", "32n");
+            state.keypadInput = state.keypadInput.slice(0, -1);
+            updateKeypadDisplay();
+        }
+
+        function autoFillSolvedCode() {
+            playSuccessSound();
+            state.keypadInput = TARGET_DIGITS.join("");
+            updateKeypadDisplay();
+        }
+
+        function updateKeypadDisplay() {
+            const chars = state.keypadInput.padEnd(9, "_").split("");
+            const formatted = `${chars.slice(0, 3).join(" ")} - ${chars.slice(3, 6).join(" ")} - ${chars.slice(6, 9).join(" ")}`;
+            document.getElementById("keypadDisplay").textContent = formatted;
+        }
+
+        function verifyMasterCode() {
+            const targetString = TARGET_DIGITS.join(""); // "153906988"
+            if (state.keypadInput === targetString) {
+                closeMasterModal();
+                triggerVictory();
+            } else {
+                playErrorSound();
+                triggerShake("keypadDisplay");
+                showToast("INVALID OVERRIDE SEQUENCE. Solve all 9 nodes to retrieve the code.", "error");
+            }
+        }
+
+        function triggerVictory() {
+            playSuccessSound();
+            document.getElementById("victoryOverlay").classList.remove("hidden");
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        function copyMasterCode() {
+            const code = "153-906-988";
+            const tempInput = document.createElement("input");
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Master code 153-906-988 copied to clipboard!", "success");
+        }
+
+        function resetGame() {
+            state.currentPuzzle = 0;
+            state.solved = Array(9).fill(false);
+            state.hintVisible = false;
+            state.keypadInput = "";
+            state.p3UserStep = 0;
+            state.p4Switches = [false, false, false];
+            state.p8SliderA = 30;
+            state.p8SliderB = 75;
+            state.p9Angles = [90, 180, 270];
+
+            document.getElementById("victoryOverlay").classList.add("hidden");
+            document.getElementById("hintBox").classList.add("hidden");
+            renderTopVaultBar();
+            renderNavGrid();
+            renderWorkspace();
+            showToast("Vault security reset. All 9 nodes re-locked.", "info");
+        }
+
+        // ==========================================
+        // 6. HELPERS & INITIALIZATION
+        // ==========================================
+        function triggerShake(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.classList.remove("animate-shake");
+            void el.offsetWidth; // trigger reflow
+            el.classList.add("animate-shake");
+        }
+
+        let toastTimeout = null;
+        function showToast(message, type = "info") {
+            const banner = document.getElementById("toastBanner");
+            banner.textContent = message;
+            banner.classList.remove("hidden", "bg-emerald-950", "border-emerald-500", "text-emerald-300", "bg-rose-950", "border-rose-500", "text-rose-300", "bg-slate-900", "border-cyan-500", "text-cyan-300");
+
+            if (type === "success") {
+                banner.classList.add("bg-emerald-950", "border-emerald-500", "text-emerald-300");
+            } else if (type === "error") {
+                banner.classList.add("bg-rose-950", "border-rose-500", "text-rose-300");
+            } else {
+                banner.classList.add("bg-slate-900", "border-cyan-500", "text-cyan-300");
+            }
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add("hidden");
+            }, 3400);
+        }
+
+        // Initialize application on window load
+        window.onload = function () {
+            renderTopVaultBar();
+            renderNavGrid();
+            renderWorkspace();
+        };
+    </script>
+</body>
+</html>
